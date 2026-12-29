@@ -37,4 +37,18 @@ Del propio paquete: nombre, portada (`portadaOficial`), materia, descripción e 
 
 **Portada:** cuadrada, 512 × 512 px, PNG o WEBP, 300 KB o menos.
 
+**Varios íconos para elegir (opcional).** Mientras se descarga, la app hace la pregunta y usa el ícono elegido en la biblioteca de la persona. En la tienda siempre se ve `portada`. El contenido no cambia. Van de 2 a 6 opciones, con las mismas medidas que la portada:
+
+```json
+"iconos": {
+  "pregunta": "¿Qué tipo de especialidad buscas?",
+  "opciones": [
+    { "id": "clinica", "nombre": "Clínica", "portada": "portadas/enarm-clinica.png" },
+    { "id": "quirurgica", "nombre": "Quirúrgica", "portada": "portadas/enarm-quirurgica.png" }
+  ]
+}
+```
+
+El `id` de una opción no se cambia después: con él se recuerda lo que eligió cada quien. Para cambiar un dibujo sin subir una versión nueva del paquete, usa un nombre de archivo nuevo.
+
 Para probar un archivo sin subirlo: `python3 herramientas/armar_tienda.py --local archivo.skylarhub --etiqueta nombre-v1`

@@ -119,6 +119,30 @@ def guardar_portada(ident, datos):
     return ruta
 
 
+def leer_iconos(ident, x):
+    """Los íconos para elegir ({pregunta, opciones: [{id, nombre, portada}]}) sin los que no sirven; None si quedan menos de dos."""
+    if not x:
+        return None
+    buenas = []
+    for o in x.get('opciones') or []:
+        ruta = os.path.join(RAIZ, str(o.get('portada') or 'falta'))
+        if not re.fullmatch(r'[a-z0-9-]{1,30}', str(o.get('id') or '')) or not o.get('nombre'):
+            aviso(f'{ident}: un ícono necesita "id" (minúsculas, números y guiones) y "nombre"')
+        elif not os.path.isfile(ruta):
+            aviso(f"{ident}: no existe la imagen del ícono {o['id']} ({o.get('portada')})")
+        else:
+            with open(ruta, 'rb') as f:
+                m = medidas(f.read())
+            if not m or m[1] != m[2]:
+                aviso(f"{ident}: el ícono {o['id']} debe ser PNG, JPG o WEBP, y cuadrado (512x512)")
+            if m:
+                buenas.append({k: o[k] for k in ('id', 'nombre', 'portada')})
+    if len(buenas) < 2:
+        aviso(f'{ident}: hacen falta al menos dos íconos para que la app pregunte')
+        return None
+    return {'pregunta': x.get('pregunta') or 'Elige su ícono', 'opciones': buenas}
+
+
 def entrada(ident, datos, enlace, fecha, ajustes):
     sobre, portada = leer_paquete(datos)
     if sobre.get('formato') != 'skylarhub' or sobre.get('item', {}).get('tipo') != 'carpeta':
@@ -146,6 +170,9 @@ def entrada(ident, datos, enlace, fecha, ajustes):
     if e['portada'] and not os.path.exists(os.path.join(RAIZ, e['portada'])):
         aviso(f"{ident}: no existe {e['portada']}")
         e['portada'] = None
+    iconos = leer_iconos(ident, propios.get('iconos'))
+    if iconos:
+        e['iconos'] = iconos
     for campo in ('materia', 'descripcion', 'portada'):
         if not e[campo]:
             aviso(f'{ident}: falta {campo}. Ponla en el paquete o en ajustes.json')

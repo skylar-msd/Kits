@@ -1,6 +1,22 @@
 {
   "enarm": {
     "materia": "Medicina",
-    "descripcion": "Repaso para el ENARM con mapas mentales, resúmenes y flashcards: medicina interna, pediatría, ginecología y obstetricia, cirugía, salud pública, términos en inglés y un banco de preguntas."
+    "descripcion": "Repaso para el ENARM con mapas mentales, resúmenes y flashcards: medicina interna, pediatría, ginecología y obstetricia, cirugía, salud pública, términos en inglés y un banco de preguntas.",
+    "portada": "portadas/enarm-doctora.png",
+    "iconos": {
+      "pregunta": "¿Qué tipo de especialidad buscas?",
+      "opciones": [
+        {
+          "id": "clinica",
+          "nombre": "Clínica",
+          "portada": "portadas/enarm-clinica.png"
+        },
+        {
+          "id": "quirurgica",
+          "nombre": "Quirúrgica",
+          "portada": "portadas/enarm-quirurgica.png"
+        }
+      ]
+    }
   }
 }
