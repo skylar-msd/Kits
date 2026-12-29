@@ -1,7 +1,7 @@
 {
   "formato": "skylarhub-tienda",
   "version": 1,
-  "actualizado": "2026-12-29T20:08:05Z",
+  "actualizado": "2026-12-29T20:33:11Z",
   "paquetes": [
     {
       "id": "enarm",
@@ -9,14 +9,29 @@
       "materia": "Medicina",
       "descripcion": "Repaso para el ENARM con mapas mentales, resúmenes y flashcards: medicina interna, pediatría, ginecología y obstetricia, cirugía, salud pública, términos en inglés y un banco de preguntas.",
       "idioma": "es",
-      "portada": null,
+      "portada": "portadas/enarm-doctora.png",
       "temas": 500,
       "tarjetas": 22416,
       "bytes": 17145982,
       "sha256": "403617dfb26c6ce26867deebf7d7bf88b4017c12bf0cd0f9c4f486135527eee9",
       "formato": 1,
       "enlace": "https://github.com/skylar-msd/Kits/releases/download/enarm-v1/ENARM_SkylarHub.skylarhub",
-      "fecha": "2026-12-06"
+      "fecha": "2026-12-06",
+      "iconos": {
+        "pregunta": "¿Qué tipo de especialidad buscas?",
+        "opciones": [
+          {
+            "id": "clinica",
+            "nombre": "Clínica",
+            "portada": "portadas/enarm-clinica.png"
+          },
+          {
+            "id": "quirurgica",
+            "nombre": "Quirúrgica",
+            "portada": "portadas/enarm-quirurgica.png"
+          }
+        ]
+      }
     }
   ]
 }
