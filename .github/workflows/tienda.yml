@@ -1,0 +1,31 @@
+# Actualiza tienda.json (lo que se ve en la tienda de temas de la app) al crear, cambiar o borrar un release.
+name: Actualizar la tienda
+on:
+  release:
+    types: [published, edited, deleted, unpublished]
+  push:
+    branches: [main]
+    paths: [ajustes.json, 'herramientas/armar_tienda.py']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: tienda
+jobs:
+  armar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - run: python3 herramientas/armar_tienda.py
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+      - name: Guardar los cambios
+        run: |
+          git add tienda.json portadas
+          git diff --cached --quiet && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Actualizar la tienda"
+          git push
