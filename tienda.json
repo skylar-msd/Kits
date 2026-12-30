@@ -1,13 +1,13 @@
 {
   "formato": "skylarhub-tienda",
   "version": 1,
-  "actualizado": "2026-12-30T05:57:09Z",
+  "actualizado": "2026-12-30T05:58:47Z",
   "paquetes": [
     {
       "id": "bases-de-la-clinica",
       "nombre": "Bases de la clínica",
       "materia": "Medicina",
-      "descripcion": "371 temas que unen cómo funciona el cuerpo, por qué enferma y cómo se explora al paciente: mapas, resúmenes, tarjetas y casos clínicos.",
+      "descripcion": "371 temas que unen cómo funciona el cuerpo, por qué enferma y cómo se explora al paciente: mapas, resúmenes, tarjetas y casos clínicos. Incluye 143 de los 160 temas de Fisiología.",
       "idioma": "es",
       "portada": "portadas/bases-de-la-clinica.png",
       "temas": 371,
@@ -52,7 +52,7 @@
       "id": "fisiologia",
       "nombre": "Fisiología",
       "materia": "Medicina",
-      "descripcion": "160 temas sobre cómo funciona el cuerpo humano, de la célula a los sistemas: mapas, resúmenes, tarjetas y casos clínicos.",
+      "descripcion": "160 temas sobre cómo funciona el cuerpo humano, de la célula a los sistemas: mapas, resúmenes, tarjetas y casos clínicos. 143 de ellos también vienen en Bases de la clínica: si ya tienes ese paquete, aquí hay pocos temas nuevos.",
       "idioma": "es",
       "portada": "portadas/fisiologia.png",
       "temas": 160,
