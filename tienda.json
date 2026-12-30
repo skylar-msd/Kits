@@ -1,7 +1,7 @@
 {
   "formato": "skylarhub-tienda",
   "version": 1,
-  "actualizado": "2026-12-30T14:38:28Z",
+  "actualizado": "2026-12-30T14:38:46Z",
   "secciones": [
     {
       "nombre": "Medicina"
@@ -116,7 +116,7 @@
       "bytes": 505323,
       "sha256": "f26f4724c944e9ca8c72b1243381a325fea168e99ee5de066c92167879cbc5d8",
       "formato": 1,
-      "enlace": "https://github.com/skylar-msd/Kits/releases/download/perlas-enarm-v1/Perlas_ENARM.2.skylarhub",
+      "enlace": "https://github.com/skylar-msd/Kits/releases/download/perlas-enarm-v2/Perlas_ENARM.2.skylarhub",
       "fecha": "2026-12-30"
     }
   ]
