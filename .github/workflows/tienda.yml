@@ -5,7 +5,7 @@ on:
     types: [published, edited, deleted, unpublished]
   push:
     branches: [main]
-    paths: [ajustes.json, 'herramientas/armar_tienda.py']
+    paths: [ajustes.json, 'herramientas/armar_tienda.py', 'secciones/**']
   workflow_dispatch:
 permissions:
   contents: write
@@ -23,7 +23,7 @@ jobs:
           GITHUB_TOKEN: ${{ github.token }}
       - name: Guardar los cambios
         run: |
-          git add tienda.json portadas
+          git add tienda.json portadas muestras
           git diff --cached --quiet && exit 0
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

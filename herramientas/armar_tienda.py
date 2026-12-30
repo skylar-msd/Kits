@@ -6,6 +6,9 @@ Recorre los releases de este repositorio. De cada archivo .skylarhub saca el nom
 portada, y cuenta temas y tarjetas. Lo que ponga ajustes.json gana sobre lo que diga el paquete.
 
   - El identificador sale de la etiqueta del release, sin la versión: "enarm-v2" es la versión nueva de "enarm".
+  - Las secciones de la tienda son las materias de los paquetes, más las carpetas de secciones/: una carpeta sin paquetes sale
+    como «próximamente». Dentro puede llevar un seccion.json: {"nombre", "descripcion", "mensaje", "orden", "oculto"}.
+  - De cada paquete se guarda en muestras/ la lista de temas y tres tarjetas, para verlas en la app antes de obtenerlo.
   - De cada identificador cuenta el release más reciente. Los borradores y las versiones preliminares no salen.
 
 Uso:  python3 herramientas/armar_tienda.py                      (lo corre solo GitHub al crear un release)
@@ -84,6 +87,75 @@ def contar(item):
     return 1, sum(len(m.get('tarjetas') or []) for m in item.get('mazosFlashcards') or [] if isinstance(m, dict))
 
 
+def plano(texto):
+    return re.sub(r'\s+', ' ', re.sub(r'<[^>]+>|\*\*|__', '', str(texto or ''))).strip()
+
+
+def armar_muestra(raiz):
+    """{temas: [{seccion, nombres}], tarjetas: [{pregunta, respuesta}]}. Las tres tarjetas salen de partes distintas del paquete."""
+    grupos, buenas = [], []
+
+    def temas_de(x):
+        return [x] if x.get('tipo') != 'carpeta' else [t for h in x.get('hijos') or [] for t in temas_de(h)]
+
+    sueltos = []
+    for h in raiz.get('hijos') or []:
+        temas = temas_de(h)
+        nombres = [plano(t.get('nombre'))[:90] for t in temas]
+        if h.get('tipo') == 'carpeta':
+            grupos.append({'seccion': plano(h.get('nombre'))[:90], 'nombres': nombres})
+        else:
+            sueltos += nombres
+        buenas.append([
+            {'pregunta': plano(c.get('termino')), 'respuesta': plano(c.get('definicion'))}
+            for t in temas for m in t.get('mazosFlashcards') or [] for c in m.get('tarjetas') or []
+            if c.get('tipo') == 'clasica' and not c.get('imagenAnverso') and not c.get('imagenReverso') and not c.get('textoCaso')
+            and 20 <= len(plano(c.get('termino'))) <= 110 and 25 <= len(plano(c.get('definicion'))) <= 170
+        ])
+    if sueltos:
+        grupos.append({'seccion': '', 'nombres': sueltos})
+    buenas = [b for b in buenas if b]
+    elegidas = []
+    for i in range(3):
+        if len(buenas) >= 3:
+            b = buenas[(i * (len(buenas) - 1)) // 2]
+            elegidas.append(b[len(b) // 2])
+        else:
+            todas = [c for b in buenas for c in b]
+            if len(todas) > i:
+                elegidas.append(todas[(i * len(todas)) // 3])
+    return {'temas': grupos, 'tarjetas': elegidas}
+
+
+def guardar_muestra(ident, raiz):
+    ruta = f'muestras/{ident}.json'
+    os.makedirs(os.path.join(RAIZ, 'muestras'), exist_ok=True)
+    with open(os.path.join(RAIZ, ruta), 'w', encoding='utf-8') as f:
+        json.dump(armar_muestra(raiz), f, ensure_ascii=False, separators=(',', ':'))
+    return ruta
+
+
+def leer_secciones():
+    """Las carpetas de secciones/, en orden. Basta con que la carpeta exista (GitHub pide que tenga algún archivo)."""
+    base, salida = os.path.join(RAIZ, 'secciones'), []
+    for carpeta in sorted(os.listdir(base)) if os.path.isdir(base) else []:
+        if not os.path.isdir(os.path.join(base, carpeta)) or carpeta.startswith('.'):
+            continue
+        try:
+            x = leer_json(f'secciones/{carpeta}/seccion.json', {})
+            x = x if isinstance(x, dict) else {}
+        except ValueError as err:
+            aviso(f'secciones/{carpeta}/seccion.json tiene un error de escritura ({err}); se usa sólo el nombre de la carpeta')
+            x = {}
+        if x.get('oculto') is True:
+            continue
+        s = {'nombre': plano(x.get('nombre') or carpeta)[:40]}
+        s.update({k: plano(x[k])[:300] for k in ('descripcion', 'mensaje') if x.get(k)})
+        orden = x.get('orden')
+        salida.append((orden if isinstance(orden, (int, float)) else 10 ** 9, s))
+    return [s for _, s in sorted(salida, key=lambda y: (y[0], y[1]['nombre'].lower()))]
+
+
 def leer_paquete(datos):
     """(sobre, portada en bytes o None) de un .skylarhub, sea ZIP o JSON."""
     if datos[:2] != b'PK':
@@ -159,6 +231,7 @@ def entrada(ident, datos, enlace, fecha, ajustes):
         'portada': guardar_portada(ident, portada) if portada else None,
         'temas': temas,
         'tarjetas': tarjetas,
+        'muestra': guardar_muestra(ident, raiz),
         'bytes': len(datos),
         'sha256': hashlib.sha256(datos).hexdigest(),
         'formato': sobre.get('version') or 1,
@@ -229,13 +302,16 @@ def main():
     paquetes.sort(key=lambda p: p['nombre'])
     paquetes.sort(key=lambda p: p['fecha'], reverse=True)
     paquetes.sort(key=lambda p: p.get('orden') if isinstance(p.get('orden'), (int, float)) else 10 ** 9)
-    if viejo.get('paquetes') == paquetes:
+    secciones = leer_secciones()
+    if viejo.get('paquetes') == paquetes and viejo.get('secciones', []) == secciones:
         print('Sin cambios.')
         return
-    nuevo = {'formato': 'skylarhub-tienda', 'version': 1, 'actualizado': datetime.now(timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'), 'paquetes': paquetes}
+    nuevo = {'formato': 'skylarhub-tienda', 'version': 1, 'actualizado': datetime.now(timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'), 'secciones': secciones, 'paquetes': paquetes}
     with open(os.path.join(RAIZ, 'tienda.json'), 'w', encoding='utf-8') as f:
         json.dump(nuevo, f, ensure_ascii=False, indent=2)
         f.write('\n')
+    vacias = [s['nombre'] for s in secciones if s['nombre'].lower() not in {p['materia'].lower() for p in paquetes}]
+    print('Secciones:', ', '.join(s['nombre'] for s in secciones) or 'ninguna', '· sin paquetes todavía:', ', '.join(vacias) or 'ninguna')
     for p in paquetes:
         print(f"{p['id']}: {p['nombre']} · {p['temas']} temas · {p['tarjetas']} tarjetas · {p['bytes'] / 1048576:.1f} MB")
 

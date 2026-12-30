@@ -13,7 +13,32 @@ La tienda de temas de SkylarHub lee `tienda.json` de este repositorio. Un paquet
 
 **Versión nueva:** otro release con la misma etiqueta y el número siguiente (`cardiologia-v2`), y otra vez el paso 3.
 
+Quien ya lo tenga conserva su avance, sus ediciones y sus tarjetas al actualizar. Las tarjetas se reconocen por su pregunta: puedes corregir, agregar o cambiar de lugar sin cuidar los ids.
+
 **Retirar un paquete:** ponle `"oculto": true` en `ajustes.json`. Quien ya lo tiene lo conserva.
+
+## Secciones de la tienda
+
+Cada materia es una sección. Aparece sola con el primer paquete que la use.
+
+Para anunciar una sección que todavía no tiene temas, crea su carpeta dentro de `secciones/`. En GitHub: **Add file › Create new file** y escribe `secciones/Derecho/seccion.json` con `{}` adentro. En unos minutos la app la muestra con el aviso «Próximamente». En cuanto publiques un paquete con esa materia, el aviso se cambia por el paquete.
+
+Dentro de `seccion.json` todo es opcional:
+
+```json
+{
+  "nombre": "Derecho",
+  "descripcion": "Constitucional, penal y civil.",
+  "mensaje": "Estamos preparando los primeros temas. Llegan en febrero.",
+  "orden": 2
+}
+```
+
+`orden` acomoda las secciones (1 va primero) y `"oculto": true` la quita. El nombre debe ser igual a la `materia` de los paquetes; mayúsculas y acentos no importan.
+
+## Muestra
+
+De cada paquete se guardan en `muestras/` la lista de temas y tres tarjetas, para que se vean en la app antes de obtenerlo. Se elige sola.
 
 ## De dónde sale cada dato
 
