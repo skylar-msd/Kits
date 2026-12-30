@@ -1,7 +1,7 @@
 {
   "formato": "skylarhub-tienda",
   "version": 1,
-  "actualizado": "2026-12-30T06:17:08Z",
+  "actualizado": "2026-12-30T06:37:19Z",
   "secciones": [
     {
       "nombre": "Medicina"
@@ -12,7 +12,7 @@
       "id": "bases-de-la-clinica",
       "nombre": "Bases de la clínica",
       "materia": "Medicina",
-      "descripcion": "371 temas que unen cómo funciona el cuerpo, por qué enferma y cómo se explora al paciente: mapas, resúmenes, tarjetas y casos clínicos. Incluye 143 de los 160 temas de Fisiología.",
+      "descripcion": "Fisiología, fisiopatología y semiología en un solo paquete: 371 temas y más de 3 700 preguntas de opción múltiple.\n\nCada sistema se estudia completo: cómo funciona, por qué enferma y cómo se explora al paciente. Va de la célula y la sangre al corazón, pulmón, riñón, hormonas, sistema nervioso, piel y salud mental, con mapas mentales, resúmenes, casos clínicos y más de 12 300 flashcards.\n\nIncluye 143 de los 160 temas de Fisiología.",
       "idioma": "es",
       "portada": "portadas/bases-de-la-clinica.png",
       "temas": 371,
@@ -28,7 +28,7 @@
       "id": "consulta-general",
       "nombre": "Consulta general",
       "materia": "Medicina",
-      "descripcion": "81 temas sobre los motivos de consulta más frecuentes: cómo reconocerlos, qué estudios pedir, qué fármacos usar y cuándo enviar a urgencias.",
+      "descripcion": "Los motivos de consulta más frecuentes en 81 temas, con más de 800 preguntas de opción múltiple, la mayoría con un caso clínico.\n\nAprende a reconocerlos, qué estudios pedir, qué fármacos usar y cuándo enviar a urgencias. Cubre vías respiratorias, digestivo, fiebre y exantemas, corazón y metabolismo, vías urinarias, dolor, salud mental, piel, ojos y urgencias, con mapas mentales, resúmenes y más de 2 300 flashcards.",
       "idioma": "es",
       "portada": "portadas/consulta-general.png",
       "temas": 81,
@@ -44,7 +44,7 @@
       "id": "farmacologia",
       "nombre": "Farmacología",
       "materia": "Medicina",
-      "descripcion": "Los fármacos por sistema: mecanismo, usos, dosis y efectos adversos, con mapas, resúmenes, flashcards y casos clínicos",
+      "descripcion": "199 temas de farmacología y más de 2 100 preguntas de opción múltiple: mecanismo, usos, dosis y efectos adversos.\n\nVa de los principios generales a los fármacos de cada sistema: autónomo, neurológicos, psiquiátricos, anestesia, cardiovasculares, endocrinos, antibióticos, antivirales y oncológicos, además de toxicología con sus antídotos. Trae mapas mentales, resúmenes, casos clínicos, comparativas y más de 6 800 flashcards.",
       "idioma": "es",
       "portada": "portadas/farmacologia.png",
       "temas": 199,
@@ -60,7 +60,7 @@
       "id": "fisiologia",
       "nombre": "Fisiología",
       "materia": "Medicina",
-      "descripcion": "160 temas sobre cómo funciona el cuerpo humano, de la célula a los sistemas: mapas, resúmenes, tarjetas y casos clínicos. 143 de ellos también vienen en Bases de la clínica: si ya tienes ese paquete, aquí hay pocos temas nuevos.",
+      "descripcion": "La fisiología humana, de la célula a los sistemas, en 160 temas, con más de 1 600 preguntas de opción múltiple.\n\nEmpieza en la célula y recorre nervio y músculo, sangre, defensa, corazón, vasos, respiración, riñón, digestión, hormonas, reproducción, sentidos y cerebro. Trae mapas mentales, resúmenes, casos clínicos y más de 5 700 flashcards.\n\n143 de estos temas también vienen en Bases de la clínica: si ya tienes ese paquete, aquí hay pocos temas nuevos.",
       "idioma": "es",
       "portada": "portadas/fisiologia.png",
       "temas": 160,
@@ -76,7 +76,7 @@
       "id": "enarm",
       "nombre": "ENARM SkylarHub",
       "materia": "Medicina",
-      "descripcion": "Repaso para el ENARM con mapas mentales, resúmenes y flashcards: medicina interna, pediatría, ginecología y obstetricia, cirugía, salud pública, términos en inglés y un banco de preguntas.",
+      "descripcion": "500 temas y un banco de más de 9 300 preguntas de opción múltiple para preparar el ENARM de principio a fin.\n\nCubre medicina interna con sus especialidades, pediatría, ginecología y obstetricia, cirugía general, traumatología, urología, urgencias, salud pública y términos en inglés. Trae mapas mentales, resúmenes y más de 22 400 flashcards, más de 700 de ellas con imagen, además de los datos clave de cada área.",
       "idioma": "es",
       "portada": "portadas/enarm-doctora.png",
       "temas": 500,
