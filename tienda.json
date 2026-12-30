@@ -1,7 +1,7 @@
 {
   "formato": "skylarhub-tienda",
   "version": 1,
-  "actualizado": "2026-12-30T05:56:44Z",
+  "actualizado": "2026-12-30T05:57:09Z",
   "paquetes": [
     {
       "id": "bases-de-la-clinica",
@@ -31,6 +31,21 @@
       "sha256": "7a47b4464d7d9f79d1883233f399b8a5d506d8a61686f7a0b40b62269f3200f2",
       "formato": 1,
       "enlace": "https://github.com/skylar-msd/Kits/releases/download/consulta-general-v1/Consulta_general_v3_5.skylarhub",
+      "fecha": "2026-12-30"
+    },
+    {
+      "id": "farmacologia",
+      "nombre": "Farmacología",
+      "materia": "Medicina",
+      "descripcion": "Los fármacos por sistema: mecanismo, usos, dosis y efectos adversos, con mapas, resúmenes, flashcards y casos clínicos",
+      "idioma": "es",
+      "portada": "portadas/farmacologia.png",
+      "temas": 199,
+      "tarjetas": 6867,
+      "bytes": 1270621,
+      "sha256": "d6ce58a6f294f51b00ad92e8c84cf4389bdc6daa8164adc1878449c8fdedd281",
+      "formato": 1,
+      "enlace": "https://github.com/skylar-msd/Kits/releases/download/farmacologia-v1/Farmacologia_oficial_v2_portada.skylarhub",
       "fecha": "2026-12-30"
     },
     {
