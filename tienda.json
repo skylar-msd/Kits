@@ -1,8 +1,23 @@
 {
   "formato": "skylarhub-tienda",
   "version": 1,
-  "actualizado": "2026-12-30T05:56:12Z",
+  "actualizado": "2026-12-30T05:56:31Z",
   "paquetes": [
+    {
+      "id": "consulta-general",
+      "nombre": "Consulta general",
+      "materia": "Medicina",
+      "descripcion": "81 temas sobre los motivos de consulta más frecuentes: cómo reconocerlos, qué estudios pedir, qué fármacos usar y cuándo enviar a urgencias.",
+      "idioma": "es",
+      "portada": "portadas/consulta-general.png",
+      "temas": 81,
+      "tarjetas": 2308,
+      "bytes": 3560567,
+      "sha256": "7a47b4464d7d9f79d1883233f399b8a5d506d8a61686f7a0b40b62269f3200f2",
+      "formato": 1,
+      "enlace": "https://github.com/skylar-msd/Kits/releases/download/consulta-general-v1/Consulta_general_v3_5.skylarhub",
+      "fecha": "2026-12-30"
+    },
     {
       "id": "fisiologia",
       "nombre": "Fisiología",
