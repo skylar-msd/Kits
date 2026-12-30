@@ -1,8 +1,23 @@
 {
   "formato": "skylarhub-tienda",
   "version": 1,
-  "actualizado": "2026-12-30T05:56:31Z",
+  "actualizado": "2026-12-30T05:56:44Z",
   "paquetes": [
+    {
+      "id": "bases-de-la-clinica",
+      "nombre": "Bases de la clínica",
+      "materia": "Medicina",
+      "descripcion": "371 temas que unen cómo funciona el cuerpo, por qué enferma y cómo se explora al paciente: mapas, resúmenes, tarjetas y casos clínicos.",
+      "idioma": "es",
+      "portada": "portadas/bases-de-la-clinica.png",
+      "temas": 371,
+      "tarjetas": 12342,
+      "bytes": 2742412,
+      "sha256": "b172de346e731385f03f654f72253d82bf87f493fe58aebc8e68f3ba9b40c08d",
+      "formato": 1,
+      "enlace": "https://github.com/skylar-msd/Kits/releases/download/bases-de-la-clinica-v1/Bases_de_la_clinica_v3_1.skylarhub",
+      "fecha": "2026-12-30"
+    },
     {
       "id": "consulta-general",
       "nombre": "Consulta general",
