@@ -91,6 +91,25 @@ def plano(texto):
     return re.sub(r'\s+', ' ', re.sub(r'<[^>]+>|\*\*|__', '', str(texto or ''))).strip()
 
 
+def cifras(raiz, temas, tarjetas):
+    """Lo que se puede escribir en una descripción: {temas} exacto; {tarjetas} y {preguntas} (de opción múltiple, sin repetir) hacia
+    abajo, a centenas. Así el texto no se queda viejo ni promete de más cuando sale otra versión."""
+    preguntas = set()
+
+    def juntar(x):
+        for h in x.get('hijos') or []:
+            juntar(h)
+        for m in x.get('mazosFlashcards') or []:
+            preguntas.update(plano(c.get('termino')) for c in m.get('tarjetas') or [] if c.get('tipo') == 'cuestionario')
+
+    juntar(raiz)
+
+    def centenas(n):
+        return f'{n // 100 * 100 if n >= 100 else n:,}'.replace(',', '\u00a0')
+
+    return {'{temas}': str(temas), '{tarjetas}': centenas(tarjetas), '{preguntas}': centenas(len(preguntas))}
+
+
 def armar_muestra(raiz):
     """{temas: [{seccion, nombres}], tarjetas: [{pregunta, respuesta}]}. Las tres tarjetas salen de partes distintas del paquete."""
     grupos, buenas = [], []
@@ -240,6 +259,10 @@ def entrada(ident, datos, enlace, fecha, ajustes):
     }
     propios = ajustes.get(ident) or {}
     e.update({k: propios[k] for k in CAMPOS_AJUSTES if propios.get(k) not in (None, '')})
+    for marca, valor in cifras(raiz, temas, tarjetas).items():
+        e['descripcion'] = e['descripcion'].replace(marca, valor)
+    if len(e['descripcion']) > 600:
+        aviso(f"{ident}: la descripción pasa de 600 letras; la app corta el resto")
     if e['portada'] and not os.path.exists(os.path.join(RAIZ, e['portada'])):
         aviso(f"{ident}: no existe {e['portada']}")
         e['portada'] = None

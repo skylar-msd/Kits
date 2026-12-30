@@ -58,6 +58,8 @@ Del propio paquete: nombre, portada (`portadaOficial`), materia, descripción e 
 }
 ```
 
+**Cifras en la descripción:** escribe `{temas}`, `{tarjetas}` o `{preguntas}` y se llenan solas con lo que trae el archivo. `{temas}` es exacto; las otras dos se redondean hacia abajo a centenas, así que van con «más de». `\n\n` separa párrafos. Máximo 600 letras; en la lista de la tienda sólo se ven las tres primeras líneas.
+
 `orden` lo pone al principio de la tienda (1 va primero). Sin él, salen primero los más nuevos.
 
 **Portada:** cuadrada, 512 × 512 px, PNG o WEBP, 300 KB o menos.

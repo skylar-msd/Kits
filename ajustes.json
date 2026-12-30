@@ -1,7 +1,7 @@
 {
   "enarm": {
     "materia": "Medicina",
-    "descripcion": "Repaso para el ENARM con mapas mentales, resúmenes y flashcards: medicina interna, pediatría, ginecología y obstetricia, cirugía, salud pública, términos en inglés y un banco de preguntas.",
+    "descripcion": "{temas} temas y un banco de más de {preguntas} preguntas de opción múltiple para preparar el ENARM de principio a fin.\n\nCubre medicina interna con sus especialidades, pediatría, ginecología y obstetricia, cirugía general, traumatología, urología, urgencias, salud pública y términos en inglés. Trae mapas mentales, resúmenes y más de {tarjetas} flashcards, más de 700 de ellas con imagen, además de los datos clave de cada área.",
     "portada": "portadas/enarm-doctora.png",
     "iconos": {
       "pregunta": "¿Qué tipo de especialidad buscas?",
@@ -20,9 +20,18 @@
     }
   },
   "fisiologia": {
-    "descripcion": "160 temas sobre cómo funciona el cuerpo humano, de la célula a los sistemas: mapas, resúmenes, tarjetas y casos clínicos. 143 de ellos también vienen en Bases de la clínica: si ya tienes ese paquete, aquí hay pocos temas nuevos."
+    "descripcion": "La fisiología humana, de la célula a los sistemas, en {temas} temas, con más de {preguntas} preguntas de opción múltiple.\n\nEmpieza en la célula y recorre nervio y músculo, sangre, defensa, corazón, vasos, respiración, riñón, digestión, hormonas, reproducción, sentidos y cerebro. Trae mapas mentales, resúmenes, casos clínicos y más de {tarjetas} flashcards.\n\n143 de estos temas también vienen en Bases de la clínica: si ya tienes ese paquete, aquí hay pocos temas nuevos."
   },
   "bases-de-la-clinica": {
-    "descripcion": "371 temas que unen cómo funciona el cuerpo, por qué enferma y cómo se explora al paciente: mapas, resúmenes, tarjetas y casos clínicos. Incluye 143 de los 160 temas de Fisiología."
+    "descripcion": "Fisiología, fisiopatología y semiología en un solo paquete: {temas} temas y más de {preguntas} preguntas de opción múltiple.\n\nCada sistema se estudia completo: cómo funciona, por qué enferma y cómo se explora al paciente. Va de la célula y la sangre al corazón, pulmón, riñón, hormonas, sistema nervioso, piel y salud mental, con mapas mentales, resúmenes, casos clínicos y más de {tarjetas} flashcards.\n\nIncluye 143 de los 160 temas de Fisiología."
+  },
+  "farmacologia": {
+    "descripcion": "{temas} temas de farmacología y más de {preguntas} preguntas de opción múltiple: mecanismo, usos, dosis y efectos adversos.\n\nVa de los principios generales a los fármacos de cada sistema: autónomo, neurológicos, psiquiátricos, anestesia, cardiovasculares, endocrinos, antibióticos, antivirales y oncológicos, además de toxicología con sus antídotos. Trae mapas mentales, resúmenes, casos clínicos, comparativas y más de {tarjetas} flashcards."
+  },
+  "consulta-general": {
+    "descripcion": "Los motivos de consulta más frecuentes en {temas} temas, con más de {preguntas} preguntas de opción múltiple, la mayoría con un caso clínico.\n\nAprende a reconocerlos, qué estudios pedir, qué fármacos usar y cuándo enviar a urgencias. Cubre vías respiratorias, digestivo, fiebre y exantemas, corazón y metabolismo, vías urinarias, dolor, salud mental, piel, ojos y urgencias, con mapas mentales, resúmenes y más de {tarjetas} flashcards."
+  },
+  "perlas-enarm": {
+    "descripcion": "Lo que más conviene repasar para el ENARM, en {temas} temas cortos y más de {preguntas} preguntas de opción múltiple.\n\nIdeal para los últimos días antes del examen: medicina interna, pediatría, ginecología y obstetricia, cirugía general y salud pública, con mapas mentales, resúmenes y más de {tarjetas} flashcards.\n\nYa viene dentro de ENARM SkylarHub: si tienes ese paquete, no necesitas este."
   }
 }
