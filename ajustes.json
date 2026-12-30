@@ -1,7 +1,7 @@
 {
   "enarm": {
     "materia": "Medicina",
-    "descripcion": "{temas} temas y un banco de más de {preguntas} preguntas de opción múltiple para preparar el ENARM de principio a fin.\n\nCubre medicina interna con sus especialidades, pediatría, ginecología y obstetricia, cirugía general, traumatología, urología, urgencias, salud pública y términos en inglés. Trae mapas mentales, resúmenes y más de {tarjetas} flashcards, más de 700 de ellas con imagen, además de los datos clave de cada área.",
+    "descripcion": "{temas} temas y un banco de más de {preguntas} preguntas de opción múltiple para preparar el ENARM de principio a fin.\n\nCubre medicina interna con sus especialidades, pediatría, ginecología y obstetricia, cirugía general, traumatología, urología, urgencias, salud pública y términos en inglés. Trae mapas mentales, resúmenes y más de {tarjetas} flashcards, más de {imagenes} de ellas con tablas y esquemas por completar, además de los datos clave de cada área.",
     "portada": "portadas/enarm-doctora.png",
     "iconos": {
       "pregunta": "¿Qué tipo de especialidad buscas?",

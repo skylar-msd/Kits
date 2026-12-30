@@ -92,22 +92,23 @@ def plano(texto):
 
 
 def cifras(raiz, temas, tarjetas):
-    """Lo que se puede escribir en una descripción: {temas} exacto; {tarjetas} y {preguntas} (de opción múltiple, sin repetir) hacia
-    abajo, a centenas. Así el texto no se queda viejo ni promete de más cuando sale otra versión."""
-    preguntas = set()
+    """Lo que se puede escribir en una descripción: {temas} exacto; {tarjetas}, {preguntas} (de opción múltiple, sin repetir) e
+    {imagenes} (tarjetas con imagen) hacia abajo, a centenas. Así el texto no se queda viejo ni promete de más cuando sale otra versión."""
+    preguntas, con_imagen = set(), []
 
     def juntar(x):
         for h in x.get('hijos') or []:
             juntar(h)
         for m in x.get('mazosFlashcards') or []:
             preguntas.update(plano(c.get('termino')) for c in m.get('tarjetas') or [] if c.get('tipo') == 'cuestionario')
+            con_imagen.extend(1 for c in m.get('tarjetas') or [] if c.get('imagenAnverso') or c.get('imagenReverso'))
 
     juntar(raiz)
 
     def centenas(n):
         return f'{n // 100 * 100 if n >= 100 else n:,}'.replace(',', '\u00a0')
 
-    return {'{temas}': str(temas), '{tarjetas}': centenas(tarjetas), '{preguntas}': centenas(len(preguntas))}
+    return {'{temas}': str(temas), '{tarjetas}': centenas(tarjetas), '{preguntas}': centenas(len(preguntas)), '{imagenes}': centenas(len(con_imagen))}
 
 
 def armar_muestra(raiz):
