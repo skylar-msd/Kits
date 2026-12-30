@@ -1,7 +1,7 @@
 {
   "formato": "skylarhub-tienda",
   "version": 1,
-  "actualizado": "2026-12-30T14:38:46Z",
+  "actualizado": "2026-12-30T14:39:54Z",
   "secciones": [
     {
       "nombre": "Medicina"
@@ -50,10 +50,10 @@
       "temas": 500,
       "tarjetas": 22416,
       "muestra": "muestras/enarm.json",
-      "bytes": 9049739,
-      "sha256": "be980cd3dd0bb671d8d14aa916aa70aa9d7d7a22a169bc6601744694fa2e8a39",
+      "bytes": 7924183,
+      "sha256": "670e68f7446fc6ebd666abd9d4c02d70d59608b650a5b14ddceee591c35a55ab",
       "formato": 1,
-      "enlace": "https://github.com/skylar-msd/Kits/releases/download/enarm-v3/ENARM_SkylarHub.4.skylarhub",
+      "enlace": "https://github.com/skylar-msd/Kits/releases/download/enarm-v3/ENARM_v3_ligero.skylarhub",
       "fecha": "2026-12-30",
       "iconos": {
         "pregunta": "¿Qué tipo de especialidad buscas?",
