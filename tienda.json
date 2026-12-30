@@ -1,8 +1,23 @@
 {
   "formato": "skylarhub-tienda",
   "version": 1,
-  "actualizado": "2026-12-29T20:33:11Z",
+  "actualizado": "2026-12-30T05:56:12Z",
   "paquetes": [
+    {
+      "id": "fisiologia",
+      "nombre": "Fisiología",
+      "materia": "Medicina",
+      "descripcion": "160 temas sobre cómo funciona el cuerpo humano, de la célula a los sistemas: mapas, resúmenes, tarjetas y casos clínicos.",
+      "idioma": "es",
+      "portada": "portadas/fisiologia.png",
+      "temas": 160,
+      "tarjetas": 5718,
+      "bytes": 1191002,
+      "sha256": "b7856e46bb760116a1ba97f157a3a1bb15592029e6cca389256440c588eb5094",
+      "formato": 1,
+      "enlace": "https://github.com/skylar-msd/Kits/releases/download/fisiologia-v1/Fisiologia_v3_2.skylarhub",
+      "fecha": "2026-12-30"
+    },
     {
       "id": "enarm",
       "nombre": "ENARM SkylarHub",
