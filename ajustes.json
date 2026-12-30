@@ -18,5 +18,11 @@
         }
       ]
     }
+  },
+  "fisiologia": {
+    "descripcion": "160 temas sobre cómo funciona el cuerpo humano, de la célula a los sistemas: mapas, resúmenes, tarjetas y casos clínicos. 143 de ellos también vienen en Bases de la clínica: si ya tienes ese paquete, aquí hay pocos temas nuevos."
+  },
+  "bases-de-la-clinica": {
+    "descripcion": "371 temas que unen cómo funciona el cuerpo, por qué enferma y cómo se explora al paciente: mapas, resúmenes, tarjetas y casos clínicos. Incluye 143 de los 160 temas de Fisiología."
   }
 }
