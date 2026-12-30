@@ -1,7 +1,7 @@
 {
   "formato": "skylarhub-tienda",
   "version": 1,
-  "actualizado": "2026-12-30T13:57:05Z",
+  "actualizado": "2026-12-30T13:57:26Z",
   "secciones": [
     {
       "nombre": "Medicina"
@@ -101,6 +101,22 @@
       "sha256": "b7856e46bb760116a1ba97f157a3a1bb15592029e6cca389256440c588eb5094",
       "formato": 1,
       "enlace": "https://github.com/skylar-msd/Kits/releases/download/fisiologia-v1/Fisiologia_v3_2.skylarhub",
+      "fecha": "2026-12-30"
+    },
+    {
+      "id": "perlas-enarm",
+      "nombre": "Perlas ENARM",
+      "materia": "Medicina",
+      "descripcion": "Lo que más conviene repasar para el ENARM, en 31 temas cortos y más de 400 preguntas de opción múltiple.\n\nIdeal para los últimos días antes del examen: medicina interna, pediatría, ginecología y obstetricia, cirugía general y salud pública, con mapas mentales, resúmenes y más de 1 300 flashcards.\n\nYa viene dentro de ENARM SkylarHub: si tienes ese paquete, no necesitas este.",
+      "idioma": "es",
+      "portada": "portadas/perlas-enarm.png",
+      "temas": 31,
+      "tarjetas": 1398,
+      "muestra": "muestras/perlas-enarm.json",
+      "bytes": 505323,
+      "sha256": "f26f4724c944e9ca8c72b1243381a325fea168e99ee5de066c92167879cbc5d8",
+      "formato": 1,
+      "enlace": "https://github.com/skylar-msd/Kits/releases/download/perlas-enarm-v1/Perlas_ENARM.2.skylarhub",
       "fecha": "2026-12-30"
     }
   ]
