@@ -1,7 +1,7 @@
 {
   "formato": "skylarhub-tienda",
   "version": 1,
-  "actualizado": "2026-12-30T06:37:19Z",
+  "actualizado": "2026-12-30T13:50:51Z",
   "secciones": [
     {
       "nombre": "Medicina"
@@ -76,7 +76,7 @@
       "id": "enarm",
       "nombre": "ENARM SkylarHub",
       "materia": "Medicina",
-      "descripcion": "500 temas y un banco de más de 9 300 preguntas de opción múltiple para preparar el ENARM de principio a fin.\n\nCubre medicina interna con sus especialidades, pediatría, ginecología y obstetricia, cirugía general, traumatología, urología, urgencias, salud pública y términos en inglés. Trae mapas mentales, resúmenes y más de 22 400 flashcards, más de 700 de ellas con imagen, además de los datos clave de cada área.",
+      "descripcion": "500 temas y un banco de más de 9 300 preguntas de opción múltiple para preparar el ENARM de principio a fin.\n\nCubre medicina interna con sus especialidades, pediatría, ginecología y obstetricia, cirugía general, traumatología, urología, urgencias, salud pública y términos en inglés. Trae mapas mentales, resúmenes y más de 22 400 flashcards, más de 700 de ellas con tablas y esquemas por completar, además de los datos clave de cada área.",
       "idioma": "es",
       "portada": "portadas/enarm-doctora.png",
       "temas": 500,
